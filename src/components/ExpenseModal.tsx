@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Expense, categoryNames, statusNames, approveExpense, rejectExpense } from '../api/expenses';
+import { Expense, categoryNames, statusNames, roleNames, approveExpense, rejectExpense } from '../api/expenses';
 
 interface ExpenseModalProps {
   expense: Expense;
@@ -46,8 +46,8 @@ const ExpenseModal: React.FC<ExpenseModalProps> = ({ expense, onClose, onSuccess
     }
   };
 
-  const isPending = expense.status === 'pending';
-  const canApprove = currentUser && ['manager', 'director', 'executive'].includes(currentUser.role);
+  const isPending = expense.status.startsWith('pending_');
+  const canApprove = currentUser && expense.nextApproverRole && currentUser.role === expense.nextApproverRole;
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -88,6 +88,18 @@ const ExpenseModal: React.FC<ExpenseModalProps> = ({ expense, onClose, onSuccess
               </span>
             </div>
           </div>
+          <div className="detail-row">
+            <div className="detail-label">承認進捗</div>
+            <div className="detail-value">
+              {expense.approvalStep}/{expense.requiredApprovalSteps}
+            </div>
+          </div>
+          {expense.nextApproverRole && (
+            <div className="detail-row">
+              <div className="detail-label">次承認者</div>
+              <div className="detail-value">{roleNames[expense.nextApproverRole]}</div>
+            </div>
+          )}
           {expense.approverId && (
             <div className="detail-row">
               <div className="detail-label">承認者</div>
@@ -115,7 +127,7 @@ const ExpenseModal: React.FC<ExpenseModalProps> = ({ expense, onClose, onSuccess
           {isPending && !canApprove && (
             <div className="note" style={{ marginTop: '20px' }}>
               <div className="note-text">
-                ℹ️ 承認は管理職以上のみ可能です
+                ℹ️ あなたは現在の承認段階の承認者ではありません
               </div>
             </div>
           )}

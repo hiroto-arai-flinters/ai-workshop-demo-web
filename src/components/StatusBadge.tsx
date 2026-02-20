@@ -5,14 +5,18 @@ import React from 'react';
  */
 export function StatusBadge({ status }: { status: string }) {
   const colors = {
-    pending: 'yellow',
+    pending_manager: 'yellow',
+    pending_director: 'orange',
+    pending_executive: 'purple',
     approved: 'green',
     rejected: 'red',
   };
 
   return (
-    <span style={{ color: colors[status] }}>
-      {status === 'pending' && '承認待ち'}
+    <span style={{ color: colors[status as keyof typeof colors] || 'gray' }}>
+      {status === 'pending_manager' && '課長承認待ち'}
+      {status === 'pending_director' && '部長承認待ち'}
+      {status === 'pending_executive' && '役員承認待ち'}
       {status === 'approved' && '承認済み'}
       {status === 'rejected' && '却下'}
     </span>

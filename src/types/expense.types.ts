@@ -7,7 +7,11 @@ export interface Expense {
   amount: number;
   category: 'general' | 'travel' | 'meeting' | 'entertainment';
   description: string;
-  status: 'pending' | 'approved' | 'rejected';
+  status: 'pending_manager' | 'pending_director' | 'pending_executive' | 'approved' | 'rejected';
+  approvalStep: number;
+  requiredApprovalSteps: number;
+  currentApproverRole: 'manager' | 'director' | 'executive' | null;
+  nextApproverRole: 'manager' | 'director' | 'executive' | null;
   approverId?: string;
   approvedAt?: Date;
   createdAt: Date;
