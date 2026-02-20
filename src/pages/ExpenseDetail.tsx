@@ -15,8 +15,7 @@ export function ExpenseDetail({ expense }) {
         <StatusBadge status={expense.status} />
       </div>
 
-      {/* 既存の一段階承認ボタン */}
-      {expense.status === 'pending' && (
+      {expense.status?.startsWith('pending_') && (
         <div>
           <button onClick={() => handleApprove(expense.id)}>
             承認する

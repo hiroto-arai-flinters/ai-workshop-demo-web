@@ -165,9 +165,19 @@ body {
   font-weight: 500;
 }
 
-.status-pending {
+.status-pending_manager {
   background: #FFF9C4;
   color: #F57F17;
+}
+
+.status-pending_director {
+  background: #F3E5F5;
+  color: #7B1FA2;
+}
+
+.status-pending_executive {
+  background: #E8EAF6;
+  color: #303F9F;
 }
 
 .status-approved {
