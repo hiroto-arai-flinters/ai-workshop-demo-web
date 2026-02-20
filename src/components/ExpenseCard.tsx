@@ -1,5 +1,5 @@
 import React from 'react';
-import { Expense, categoryNames, statusNames } from '../api/expenses';
+import { Expense, categoryNames, roleNames, statusNames } from '../api/expenses';
 
 interface ExpenseCardProps {
   expense: Expense;
@@ -17,6 +17,10 @@ const ExpenseCard: React.FC<ExpenseCardProps> = ({ expense, onClick }) => {
       </div>
       <div className="expense-description">{expense.description}</div>
       <span className="expense-category">{categoryNames[expense.category]}</span>
+      <div style={{ marginTop: '8px', fontSize: '12px', color: '#666' }}>
+        進捗: {expense.currentStage}/{expense.totalStages}
+        {expense.nextApproverRole && ` ・次承認者: ${roleNames[expense.nextApproverRole]}`}
+      </div>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 const API_BASE = '/api/v1';
 
 export type Category = 'general' | 'travel' | 'meeting' | 'entertainment';
-export type Status = 'pending' | 'approved' | 'rejected';
+export type Status = 'pending' | 'pending_second_approval' | 'approved' | 'rejected';
 export type Role = 'employee' | 'manager' | 'director' | 'executive';
 
 export interface User {
@@ -18,6 +18,10 @@ export interface Expense {
   category: Category;
   description: string;
   status: Status;
+  currentStage: number;
+  totalStages: number;
+  nextApproverRole: Role | null;
+  nextApproverId: string | null;
   approverId: string | null;
   approvedAt: string | null;
   createdAt: string;
@@ -40,8 +44,16 @@ export const categoryNames: Record<Category, string> = {
 
 export const statusNames: Record<Status, string> = {
   pending: '承認待ち',
+  pending_second_approval: '二次承認待ち',
   approved: '承認済み',
   rejected: '却下',
+};
+
+export const roleNames: Record<Role, string> = {
+  employee: '一般社員',
+  manager: '直属上司（課長）',
+  director: '部長',
+  executive: '役員',
 };
 
 export const fetchUsers = async (): Promise<User[]> => {
